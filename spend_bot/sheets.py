@@ -8,7 +8,7 @@ async def save_to_sheet(data):
     gc = pygsheets.authorize(
             service_account_env_var='GDRIVE_API_CREDENTIALS'
             )
-    worksheet = gc.open_by_url(link_sheet).worksheet_by_title('Траты')
+    worksheet = gc.open_by_url(link_sheet).worksheet_by_title(os.getenv('TAB_NAME', 'spends'))
     data['datetime'] = datetime.today().strftime('%d.%m.%Y')
     record = [
         data.get('datetime'),

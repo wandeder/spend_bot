@@ -11,7 +11,7 @@ services:
     env_file:
       - ./.env
     ports:
-      - "80:80"
+      - "8082:80"
     restart: always
     entrypoint: ["poetry", "run", "python", "-m", "spend_bot.bot"]
 
